@@ -1,0 +1,128 @@
+{
+  "name": "prerun-eva-qwen35-4b-lora-r16",
+  "format": "PEFT LoRA（lora_sft 预跑路线，不是 aes_lora 导出格式）",
+  "base_model": {
+    "id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "in_proj_qkv",
+      "in_proj_z",
+      "out_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "freeze_vision": true
+  },
+  "prompt": {
+    "id": "zero-shot-score@v2",
+    "file": "prompt/zero-shot-score.prompt.md",
+    "source": "prompts/baseline-v2/zero-shot-score.prompt.md@4d1c7849b388b96b794e01bcbdf204f001c0fb3d"
+  },
+  "image": {
+    "min_pixels": 65536,
+    "max_pixels": 1048576,
+    "max_seq_len": 1280
+  },
+  "data": {
+    "dataset": "EVA（预跑，ADR-0016）",
+    "split_version": "split-v2",
+    "eval_fingerprint": "fe56c42616fc076e4d20f52597be60c616beb508de585edd7bdd6b58175211a3",
+    "counts": {
+      "train": 3256,
+      "val": 407,
+      "eval": 407
+    }
+  },
+  "training": {
+    "seed": 42,
+    "optim": {
+      "learning_rate": 0.0001,
+      "epochs": 3,
+      "per_device_batch_size": 4,
+      "grad_accum_steps": 4,
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.0,
+      "lr_scheduler": "cosine",
+      "max_grad_norm": 1.0
+    },
+    "precision": "bf16",
+    "global_batch_size": 16,
+    "total_steps": 612,
+    "best_checkpoint": "checkpoint-510",
+    "best_val_srcc_mean": 0.8063741455160467,
+    "trainable_parameters": 30474240,
+    "code_commit": "4d1c7849b388b96b794e01bcbdf204f001c0fb3d",
+    "environment": {
+      "torch": "2.8.0",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "cuda": "12.8"
+    }
+  },
+  "eval": {
+    "ids_fingerprint": "fe56c42616fc076e4d20f52597be60c616beb508de585edd7bdd6b58175211a3",
+    "dimensions": {
+      "aesthetic": {
+        "base_srcc": 0.48957345774419975,
+        "lora_srcc": 0.8103479212875063,
+        "delta_srcc": 0.3207744635433066,
+        "base_plcc": 0.5073074100979793,
+        "lora_plcc": 0.8339139850872316,
+        "delta_plcc": 0.3266065749892523
+      },
+      "technical": {
+        "base_srcc": 0.5613935608110701,
+        "lora_srcc": 0.7643313950268734,
+        "delta_srcc": 0.20293783421580336,
+        "base_plcc": 0.6017165625698433,
+        "lora_plcc": 0.7889663863217907,
+        "delta_plcc": 0.18724982375194743
+      }
+    }
+  },
+  "files": {
+    "adapter/adapter_config.json": {
+      "bytes": 1184,
+      "sha256": "e3469ce7981cc79e742206865a7f83906fe27dcdb60dfe49ba085790c80b31ea"
+    },
+    "adapter/adapter_model.safetensors": {
+      "bytes": 121957008,
+      "sha256": "137188774b3d281120dcd578043245f794b5dcd178003c9af4f5a0468f9583ac"
+    },
+    "adapter/chat_template.jinja": {
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    "adapter/processor_config.json": {
+      "bytes": 1220,
+      "sha256": "bfbc24af59a3e73a9cd0653b8d4ae758dfaec4e3e6c15dfb1c6c8ee8d5683c85"
+    },
+    "adapter/README.md": {
+      "bytes": 5184,
+      "sha256": "7716b0151793769140a76026939437398273346aefc3e5f75bb8ab2833b42885"
+    },
+    "adapter/tokenizer.json": {
+      "bytes": 19989339,
+      "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+    },
+    "adapter/tokenizer_config.json": {
+      "bytes": 1507,
+      "sha256": "7ff0211d20c398343cab1300beeb9e038ece910498ff279ecda9e3e5fd41026b"
+    },
+    "prompt/zero-shot-score.prompt.md": {
+      "bytes": 431,
+      "sha256": "b9f3d1a00fea3edd64e3f30c9c07c86dfab4bd9d6d1f996466c523600e3036e9"
+    }
+  }
+}

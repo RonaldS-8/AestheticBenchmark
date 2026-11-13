@@ -13,3 +13,6 @@ __pycache__/
 *.gguf
 *.onnx
 *.tar
+
+# Small trained weights are kept (Git LFS); base models are not.
+!weights/**

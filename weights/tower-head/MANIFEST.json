@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "name": "qwen35-4b-aesthetic-scorer",
+  "version": "1.0.0",
+  "created_at": "2026-11-13T11:33:36.909135+08:00",
+  "base_model": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "license": "Apache-2.0"
+  },
+  "tower": {
+    "taps": [
+      5,
+      11,
+      17,
+      23
+    ],
+    "min_pixels": 65536,
+    "max_pixels": 1048576,
+    "precision": "bf16"
+  },
+  "dimensions": [
+    "aesthetic",
+    "technical"
+  ],
+  "score_min": 1.0,
+  "score_max": 5.0,
+  "train_run_id": "qwen35-4b-tower-head-lr3e-4-s3",
+  "best_epoch": 7,
+  "tower_sha256": "ea8d5b62a513676329bd760d2491819a24d20b357a91199a79c15a8fd5ca9e52",
+  "head_sha256": "18d96b2f91b8feea9308ea5ce5e1673d5c79a9567830814ce551df472c484de3",
+  "eval": {
+    "dataset": "eva",
+    "run_id": "qwen35-4b-tower-head-eval",
+    "n_items": 407,
+    "ids_fingerprint": "fe56c42616fc076e4d20f52597be60c616beb508de585edd7bdd6b58175211a3",
+    "metrics": {
+      "aesthetic": {
+        "srcc": 0.803623349286767,
+        "plcc": 0.8297527042363402,
+        "mae_1_5": 0.17854043236528627
+      },
+      "technical": {
+        "srcc": 0.7564067351322054,
+        "plcc": 0.7798478153129701,
+        "mae_1_5": 0.17175963106553738
+      }
+    },
+    "device": "cuda",
+    "latency_p50_ms": 30.277263998868875
+  },
+  "git_commit": "50b05fa6a1b1fd0cd564c494de9b9f9bd32fa84f",
+  "git_dirty": false,
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "8b19f8164e658f8ef7f6ebf85fe6fbd4e7f3ddecdd57bb78babcf67065421c7a",
+      "size_bytes": 45
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "2021d5ae0ef872ad8996372699dc70f6c4e1aa7dfedf4dea9629be7f66c7447d",
+      "size_bytes": 1039
+    },
+    {
+      "path": "README.md",
+      "sha256": "64f339bf5af296d1ab55180bc2cbb63c022ced283c47c8a3cbded0d82c63542a",
+      "size_bytes": 9160
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "8227392ad616bd2dfe7788778a711111f6fb8b432869ec4d9995baa6d786f130",
+      "size_bytes": 618
+    },
+    {
+      "path": "licenses/Qwen3.5-4B-LICENSE.txt",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "size_bytes": 11544
+    },
+    {
+      "path": "model/head.pt",
+      "sha256": "18d96b2f91b8feea9308ea5ce5e1673d5c79a9567830814ce551df472c484de3",
+      "size_bytes": 13693897
+    },
+    {
+      "path": "model/tower/config.json",
+      "sha256": "294a0f1f97575b4bb92a3ee69e7aec3817790f4a67a1c7aeaf61608ee4ef3e2b",
+      "size_bytes": 595
+    },
+    {
+      "path": "model/tower/model.safetensors",
+      "sha256": "ea8d5b62a513676329bd760d2491819a24d20b357a91199a79c15a8fd5ca9e52",
+      "size_bytes": 667057616
+    },
+    {
+      "path": "model/tower/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "size_bytes": 390
+    },
+    {
+      "path": "qv_head/__init__.py",
+      "sha256": "1c3442f01dbf33ca06a49d76fbbdd2e5d6ee159b47974eeaaffc32e2aedc53aa",
+      "size_bytes": 112
+    },
+    {
+      "path": "qv_head/album.py",
+      "sha256": "e281445a43ca53d35e388432d5bc1cee22cc4bf4ec11bb488e6c2a282ada1867",
+      "size_bytes": 7098
+    },
+    {
+      "path": "qv_head/cli.py",
+      "sha256": "7462aaf1f2f498440514c303aa437dbadbb04a582a8d4f797ce0cae9c5bd0e17",
+      "size_bytes": 5630
+    },
+    {
+      "path": "qv_head/config.py",
+      "sha256": "cf83351a6f551a8368d4e688259c7ea51fe023f9053371556b36c0cfb4d2ef85",
+      "size_bytes": 3036
+    },
+    {
+      "path": "qv_head/console.py",
+      "sha256": "2e2fca548531bbe9069d08a3c2bfe3af96375ef72b5c3c276f2b32f6acc76221",
+      "size_bytes": 273
+    },
+    {
+      "path": "qv_head/data.py",
+      "sha256": "8d549ae28b3735917a662af09f720fee3395f203430d1c2856b31efcf5853172",
+      "size_bytes": 3685
+    },
+    {
+      "path": "qv_head/evaluation.py",
+      "sha256": "42657f666f1a4ade833a46daf3f26c93cedcf9c9a208c702835cdf2ea74421a3",
+      "size_bytes": 6750
+    },
+    {
+      "path": "qv_head/features.py",
+      "sha256": "cf3f512eae59b47e49d3dc440a11202ae2e7e7e6f983f732923a8c8fd51e9869",
+      "size_bytes": 5610
+    },
+    {
+      "path": "qv_head/head.py",
+      "sha256": "2c51bcd9b125808186c4d31bd5fd92b4c508d6ae50fec7e41a33715a98231ff6",
+      "size_bytes": 4675
+    },
+    {
+      "path": "qv_head/losses.py",
+      "sha256": "f519d5e9debebf0b6b72ecb439df8d3fbec7120b33903e5dfbafc0c437c9a539",
+      "size_bytes": 1814
+    },
+    {
+      "path": "qv_head/metrics.py",
+      "sha256": "dcde617b51069a3efc1123cff34eed873eb13c3a4087c05d494c140aea46d453",
+      "size_bytes": 2204
+    },
+    {
+      "path": "qv_head/packing.py",
+      "sha256": "a68dba67ffc19cb78799f6236dbab5d67ca613b1d77afb255d34eb3afec621d5",
+      "size_bytes": 2700
+    },
+    {
+      "path": "qv_head/prepare.py",
+      "sha256": "d49d4b99ffd552d5048ebed55f2656c971813114fa40d3fb395fc6e8b2b5d540",
+      "size_bytes": 6200
+    },
+    {
+      "path": "qv_head/probe.py",
+      "sha256": "c481ed378a7dca9ec3edc0828769214d6798fe9b1379d41a14af302899c66411",
+      "size_bytes": 5550
+    },
+    {
+      "path": "qv_head/probe_run.py",
+      "sha256": "6dd36b20ba1645cda5bd04065d804ac7c1a83269f4568219ae50ae7a56fb596e",
+      "size_bytes": 4406
+    },
+    {
+      "path": "qv_head/records.py",
+      "sha256": "da5092f403ef1ad2b8e96a4479148692744f2686d86c4b55101deaff084f468d",
+      "size_bytes": 5017
+    },
+    {
+      "path": "qv_head/release.py",
+      "sha256": "3d5bf6e76b9ae3be5c6731472257e6f2e669eaefc39b48ffdc76bc45d5618c03",
+      "size_bytes": 11345
+    },
+    {
+      "path": "qv_head/schema.py",
+      "sha256": "261d7e2816acf8b118facb47a5dffe5b548b06fbcebd69f045e5879fd79f0fb7",
+      "size_bytes": 6615
+    },
+    {
+      "path": "qv_head/scorer.py",
+      "sha256": "7ec8bea73ba0b9e44073e2dc657db245449de677a8181f8e93aa88b799f6b911",
+      "size_bytes": 4468
+    },
+    {
+      "path": "qv_head/selection.py",
+      "sha256": "6cafc71504bf2fd9a42a056f3247996463aee63f244364da9804a69d7d5ad116",
+      "size_bytes": 2465
+    },
+    {
+      "path": "qv_head/server.py",
+      "sha256": "04028b74c411131716cbb7c94f345845e47d34e73726498cf3b4c28fb57baa66",
+      "size_bytes": 3831
+    },
+    {
+      "path": "qv_head/tower.py",
+      "sha256": "9a5ff7c39acde6d720cffe8dff2f1fbeb981a8b22247feef07f4676da68f2f98",
+      "size_bytes": 5293
+    },
+    {
+      "path": "qv_head/training.py",
+      "sha256": "23c2b651344a9e8c5ccaaa5a5ed2471fbd1cb7e02d3c5193dbc3d3db019d02f2",
+      "size_bytes": 9753
+    },
+    {
+      "path": "qv_head/weights.py",
+      "sha256": "b5438f63fe5dfa86456d5c5c3b9975df8a960bed76634acd8ffb10ff6d964202",
+      "size_bytes": 5371
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "e3a29907354dab647a93009a2bfb8ec8fcc2e532a20057491a42b021bfd210ff",
+      "size_bytes": 320
+    },
+    {
+      "path": "score.py",
+      "sha256": "0daaa40e6a51296d0260b23bd55e16ca3d29558ca4703f083708ec635aac0b11",
+      "size_bytes": 429
+    }
+  ]
+}
