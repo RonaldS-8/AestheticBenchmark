@@ -1,0 +1,20 @@
+split 0 done
+split 1 done
+split 2 done
+split 3 done
+
+subset          global(1MP)   grad_crops   subj_crops  global+grad  global+subj      n
+all                   0.872        0.804        0.837        0.859        0.877    586
+MOS>=3                0.579        0.502        0.560        0.561        0.594    326
+MOS<3                 0.766        0.691        0.717        0.761        0.780    260
+src=face              0.818        0.707        0.844        0.798        0.872     41
+src=salient           0.877        0.824        0.848        0.867        0.883    460
+src=none              0.829        0.708        0.727        0.804        0.806     85
+
+paired bootstrap of SRCC difference (split 0): mean [95% CI] P(<=0)
+subj_crops - grad_crops              all     +0.033 [+0.012, +0.056]  P=0.002
+subj_crops - grad_crops              MOS>=3  +0.057 [-0.001, +0.120]  P=0.027
+subj_crops - global(1MP)             all     -0.031 [-0.055, -0.007]  P=0.997
+global+subj - global(1MP)            all     +0.002 [-0.011, +0.015]  P=0.379
+global+subj - global(1MP)            MOS>=3  +0.002 [-0.046, +0.048]  P=0.467
+sources: {'face': 41, 'none': 85, 'salient': 460}
