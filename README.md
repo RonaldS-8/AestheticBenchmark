@@ -86,6 +86,7 @@ tower_head/          方案三：Qwen 视觉塔挂头
 为 0.983。全部试验在开发机 CPU 上用冻结视觉塔特征完成，细节见
 `research/notes/`（入口：`CHANGELOG.md`、`eva-pilot-conclusions.md`、
 `noisy-label-ablation.md`）。
+接手数据质量方向请先读 `research/notes/handoff-label-quality.md`。
 
 | 结论 | 美学 C0（/ 技术） |
 | --- | --- |
